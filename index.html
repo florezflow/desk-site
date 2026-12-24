@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desk: your releases become articles, and you decide what goes live</title>
-<meta name="description" content="Desk reads what your team ships, drafts the article and lists its doubts. Only the exact text a person approved is published. It runs on your own server.">
+<title>Desk: you shipped it. Do your customers know?</title>
+<meta name="description" content="Desk turns your software releases into clear updates for your customers. You choose how much it does alone. It runs on your own server.">
 <meta name="theme-color" content="#eceeed">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Your releases become articles. You decide what goes live.">
-<meta property="og:description" content="Desk drafts the article and lists its doubts. Only the exact text a person approved is published.">
+<meta property="og:title" content="You shipped it. Do your customers know?">
+<meta property="og:description" content="Desk turns your software releases into clear updates for your customers. You choose how much it does alone.">
 <meta property="og:url" content="https://florezflow.github.io/desk-site/">
 <meta property="og:image" content="https://florezflow.github.io/desk-site/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,22 +21,29 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="#top">Desk</a>
-  <nav aria-label="Main"><a href="#story">One article</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
+  <nav aria-label="Main"><a href="#story">How it works</a><a href="#choice">Your choice</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-words">
-    <h1>Your releases become articles. You decide what goes live.</h1>
-    <p class="lead">Desk reads what your team ships, drafts the article and lists what it isn't sure about. Nothing is published until a person says yes to that exact text.</p>
-    <p class="actions"><a class="button" href="#story">Follow one article</a><a class="link" href="#setup">See the whole setup</a></p>
+    <h1><span>You shipped it.</span> Do your customers know?</h1>
+    <p class="lead">Desk turns your software releases into clear updates for your customers. You choose how much it does alone.</p>
+    <p class="actions"><a class="button" href="#story">Follow one release</a><a class="link" href="#choice">See what you can choose</a></p>
+    <p class="small">Today you approve every text. The other two settings are being built.</p>
   </div>
   <img class="hero-image" src="images/hero.webp" width="1536" height="1024" alt="An article proof on a desk with a few marks from a blue pencil and a green stamp in the corner.">
 </section>
 
+<section class="problem">
+  <h2>Writing about it is nobody's job</h2>
+  <p>Your team improves the product every week. Then someone has to explain what changed and why it matters. Often nobody has the time, so the release notes get pasted somewhere, or nothing happens at all.</p>
+  <p class="ask">Has a customer ever asked you for something you had already built?</p>
+</section>
+
 <section class="story" id="story">
   <div class="intro">
-    <h2>One article, from release to live</h2>
+    <h2>From release to a page your customers can read</h2>
     <p>These are pictures of Desk at work on a story about itself: how it tests its own backups. The draft and the doubts are what the AI wrote.</p>
   </div>
   <ol class="steps">
@@ -71,6 +78,24 @@
       <picture><source media="(max-width: 700px)" srcset="images/live-phone.webp" width="780" height="1240"><img src="images/live.webp" width="2400" height="1400" loading="lazy" alt="The published article on the public site, with the corrected title about a weekly trial restore."></picture>
     </li>
   </ol>
+</section>
+
+<section class="choice" id="choice">
+  <div class="intro">
+    <h2>How much should Desk do alone?</h2>
+    <p>You will set this for each source and can change it at any time. One button will stop everything that runs by itself.</p>
+  </div>
+  <ol class="levels">
+    <li class="now"><h3>Always ask me</h3><p>Desk writes. Nothing goes out until you say yes.</p><p class="tag">Works today</p></li>
+    <li><h3>Tell me, then publish</h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p><p class="tag">Being built</p></li>
+    <li><h3>Just publish</h3><p>Desk finds the story, writes it and publishes it within your rules. When something doesn't fit, it stops and asks.</p><p class="tag">Being built</p></li>
+  </ol>
+  <div class="beyond">
+    <h3>Stories beyond your own releases</h3>
+    <div><p>Next, Desk will also follow news from outside and connect it with something only you have. It won't reword what others wrote.</p>
+    <p class="example"><b>The new browser is out. Here is how our checkout did.</b> From the browser's release notes and your own test results.</p></div>
+    <p class="tag">Being built</p>
+  </div>
 </section>
 
 <section class="setup" id="setup">
@@ -162,9 +187,9 @@
 <section class="status" id="status">
   <h2>Where it stands</h2>
   <div class="columns">
-    <div><h3>Works today</h3><p>Everything on this page is built. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
+    <div><h3>Works today</h3><p>Everything on this page that isn't marked as being built. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
     <div><h3>Not proven yet</h3><p>Nobody outside has installed it. It hasn't sent mail through a real provider or written with a real API key. The drafts so far came through Claude Code and T3 Code.</p></div>
-    <div><h3>Good to know</h3><p>In our own test, half of the drafts held at least one statement the source didn't support. That is why the doubts are listed, and why the yes stays with a person.</p></div>
+    <div><h3>Good to know</h3><p>In our own test, half of the drafts held at least one statement the source didn't support. That is why the doubts are listed, and why a text that goes out by itself will have to pass a stricter check first.</p></div>
   </div>
   <p class="small">Desk is a working title. There is no release to download yet.</p>
 </section>
