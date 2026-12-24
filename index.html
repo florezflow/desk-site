@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk: you shipped it. Do your customers know?</title>
-<meta name="description" content="Desk turns your software releases into clear updates for your customers. You choose how much it does alone. It runs on your own server.">
+<meta name="description" content="Connect a GitHub repository or a folder, and Desk writes about every change your readers will notice. You choose how much it does alone. It runs on your own server.">
 <meta name="theme-color" content="#eceeed">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You shipped it. Do your customers know?">
@@ -21,15 +21,15 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="#top">Desk</a>
-  <nav aria-label="Main"><a href="#try">Try it</a><a href="#story">How it works</a><a href="#choice">Your choice</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
+  <nav aria-label="Main"><a href="#try">Try it</a><a href="#choice">Your choice</a><a href="#story">How it works</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-words">
     <h1><span>You shipped it.</span> Do your customers know?</h1>
-    <p class="lead">Desk turns your software releases into clear updates for your customers. You choose how much it does alone.</p>
-    <p class="actions"><a class="button" href="#try">Try it with a release</a><a class="link" href="#choice">See what you can choose</a></p>
+    <p class="lead">Connect a GitHub repository or a folder. Desk writes about every change your customers will notice, and you choose how much it does alone.</p>
+    <p class="actions"><a class="button" href="#try">Try it with a release</a><a class="link" href="#story">See how it works</a></p>
     <p class="small">It asks you about every text until you decide otherwise.</p>
   </div>
   <img class="hero-image" src="images/hero.webp" width="1536" height="1024" alt="An article proof on a desk with a few marks from a blue pencil and a green stamp in the corner.">
@@ -43,165 +43,119 @@
 
 <section class="try-it" id="try">
   <div class="intro">
-    <h2>See what your customers get</h2>
-    <p>Pick a release. Acme Bookings and its answers are invented. The questions, the updates and the doubts are what Desk's AI writer really returned.</p>
+    <h2>One sentence decides what you get</h2>
+    <p>This is the setting in Desk. Change it, and read what the AI wrote for the same release. The product is invented. The nine texts are printed as the AI returned them.</p>
   </div>
-  <div class="tabs" role="tablist" aria-label="Pick a release" hidden>
-    <button type="button" role="tab" id="tab-feature" aria-controls="example-feature">A new feature</button>
-    <button type="button" role="tab" id="tab-fix" aria-controls="example-fix">A fix</button>
-    <button type="button" role="tab" id="tab-action" aria-controls="example-action">Something customers must do</button>
-  </div>
+  <p class="sentence">When a release is published, write <select id="format" aria-label="Format"><option value="update">a short update</option><option value="notes">release notes</option><option value="article">an article</option></select> for <select id="audience" aria-label="Written for"><option value="customers">customers</option><option value="developers">developers</option><option value="admins">administrators</option></select>.</p>
+  <div class="case" id="case">
 <!-- examples -->
-  <div class="case" id="example-feature">
-    <div class="source">
-      <h3>Your team wrote</h3>
-      <pre tabindex="0" aria-label="Release notes"><code><b>v4.12.0</b>
-- feat(waitlist): auto-promote first waiting guest when a booking is cancelled (#1182)
-- feat(waitlist): guest has 2 h to confirm, then next in line (waitlist.hold_minutes=120)
-- feat(waitlist): no auto-promote &lt; 3 h before class start
-- chore: on by default for all studios, toggle in Settings &gt; Waiting list
-- chore(deps): bump mailer to 8.1.4</code></pre>
-      <h3>Desk asked, your team answered</h3>
-      <dl><dt>Why did you settle on two hours to confirm and a three-hour cut-off before class, and which other limits did you consider?</dt><dd>Studios told us they rang down the list by hand the evening before. Two hours is long enough to see a message and short enough to try a second guest.</dd><dt>How is a waiting guest told about the free spot, and what does the studio see while we wait for an answer?</dt><dd>The guest gets an email with a button. You see the name marked as &quot;waiting for an answer&quot; in the class.</dd></dl>
-    </div>
-    <div class="result">
-      <div class="result-head"><h3>Your customers read</h3><p class="views" hidden><button type="button" data-view="site" aria-pressed="true">On your site</button><button type="button" data-view="mail" aria-pressed="false">By email</button></p></div>
-      <article class="frame">
-        <p class="address"><span class="on-site">updates.acme.example</span><span class="on-mail"><b>Acme Bookings</b> to you</span></p>
-        <div class="reading"><p class="title">Cancelled spots now go to your waiting list automatically</p><p class="excerpt">When a guest cancels, we offer the spot to the next person waiting. In the last three hours before class, you fill it yourself.</p><p>When a guest cancels, we now offer the spot to the first person on your waiting list. Studios told us they rang down the list by hand the evening before.</p>
-<p><mark data-doubt="feature-3">The waiting guest gets an email with a button and has two hours to confirm.</mark> If they don&#39;t, the offer passes to the next in line. Two hours is long enough to see a message and short enough to try a second guest.</p>
-<p>While we wait, you see the guest&#39;s name in the class, marked &quot;waiting for an answer&quot;.</p>
-<h4>What you need to do</h4>
-<p><mark data-doubt="feature-0">Automatic offers have been on for every studio since 2 December 2026.</mark> To keep them, do nothing. To switch them off, go to <strong>Settings</strong> and open <strong>Waiting list</strong>.</p>
-<p><mark data-doubt="feature-1">We make no automatic offers in the last three hours before a class starts.</mark> If someone cancels that late, contact your waiting list yourself.</p>
-        <p class="on-mail read-on"><span>Read it on the site</span></p><p class="on-mail foot">You get this because you signed up for Acme Bookings. <u>Unsubscribe</u></p></div>
-      </article>
-    </div>
-    <div class="doubts">
-      <h3>Desk tells you what to check</h3>
-      <p>Only you see this. The marked sentences belong to it.</p>
-      <details name="doubts-feature" data-doubt="feature-0" open><summary>Automatic offers have been on for every studio since 2 December 2026.</summary><p>This is the date on the release notes. Confirm that the feature went live for all studios that day and was not rolled out in stages.</p></details>
-      <details name="doubts-feature" data-doubt="feature-1"><summary>We make no automatic offers in the last three hours before a class starts.</summary><p>The material does not say what happens to an offer that is still open at the three-hour mark, or whether an unconfirmed spot still passes to the next guest after it. Studios need to know when such a spot is theirs to fill.</p></details>
-      <details name="doubts-feature" data-doubt="feature-2"><summary>Gap: the reason for the three-hour cut-off is missing.</summary><p>The team was asked about it and about other limits they considered, but only explained the two hours. The text therefore gives no reason for the cut-off.</p></details>
-      <details name="doubts-feature" data-doubt="feature-3"><summary>The waiting guest gets an email with a button and has two hours to confirm.</summary><p>The material does not say whether the two hours also run overnight. A guest who is emailed late in the evening could lose the spot while asleep, and studios may ask about this.</p></details>
-    </div>
-  </div>
-  <div class="case" id="example-fix">
-    <div class="source">
-      <h3>Your team wrote</h3>
-      <pre tabindex="0" aria-label="Release notes"><code><b>v4.12.1</b>
-- fix(ical): recurring classes shown 1 h late in subscribed calendars after DST change (#1207)
-- fix(ical): send VTIMEZONE block with every feed
-- note: subscribed calendars refresh on their own, can take up to 24 h
-- test: add DST cases for Europe and US</code></pre>
-      <h3>Desk asked, your team answered</h3>
-      <dl><dt>Which studios and calendar apps were affected, and from what date did the wrong times appear?</dt><dd>Anyone who follows the schedule in Apple, Google or Outlook calendar, since the clocks went back on 25 October.</dd><dt>Were the times in the booking tool itself, and in booking confirmations and reminders, correct throughout?</dt><dd>Yes. Bookings, confirmations and reminders were always right.</dd></dl>
-    </div>
-    <div class="result">
-      <div class="result-head"><h3>Your customers read</h3><p class="views" hidden><button type="button" data-view="site" aria-pressed="true">On your site</button><button type="button" data-view="mail" aria-pressed="false">By email</button></p></div>
-      <article class="frame">
-        <p class="address"><span class="on-site">updates.acme.example</span><span class="on-mail"><b>Acme Bookings</b> to you</span></p>
-        <div class="reading"><p class="title">Recurring classes an hour late in your calendar: fixed</p><p class="excerpt">Recurring classes showed an hour late in subscribed calendars after the clocks went back. We fixed it, and your calendar updates on its own.</p><p>If you follow your schedule in Apple, Google or Outlook calendar, your recurring classes may have shown up one hour late there. <mark data-doubt="fix-0">This started when the clocks went back on 25 October.</mark> <mark data-doubt="fix-1">We released a fix on 9 December.</mark></p>
-<p>Only the subscribed calendar was wrong. Your bookings, confirmations and reminders showed the right times throughout.</p>
-<p>The schedule we send to your calendar now always includes the time zone rules, so your classes appear at the correct hour.</p>
-<h4>What you need to do</h4>
-<p><mark data-doubt="fix-2">You do not need to subscribe again.</mark> Your calendar picks up the correction by itself, which can take up to 24 hours from the release.</p>
-<p>To check, open a recurring class in your calendar and compare its start time with the one in your booking tool. The two should match.</p>
-        <p class="on-mail read-on"><span>Read it on the site</span></p><p class="on-mail foot">You get this because you signed up for Acme Bookings. <u>Unsubscribe</u></p></div>
-      </article>
-    </div>
-    <div class="doubts">
-      <h3>Desk tells you what to check</h3>
-      <p>Only you see this. The marked sentences belong to it.</p>
-      <details name="doubts-fix" data-doubt="fix-0" open><summary>This started when the clocks went back on 25 October.</summary><p>The date comes from the team&#39;s answer, but the release notes also mention test cases for the US, where the clocks go back on a different date. If you have studios there, confirm when the wrong times began for them.</p></details>
-      <details name="doubts-fix" data-doubt="fix-1"><summary>We released a fix on 9 December.</summary><p>This is the date on the release notes. Confirm the fix went live for all studios that day, as the 24-hour update window is counted from it.</p></details>
-      <details name="doubts-fix" data-doubt="fix-2"><summary>You do not need to subscribe again.</summary><p>The release note says calendars refresh on their own within up to 24 hours. Confirm this holds for Apple, Google and Outlook alike.</p></details>
-      <details name="doubts-fix" data-doubt="fix-3"><summary>Gap: what to do if the times are still wrong after 24 hours.</summary><p>The material gives no next step or support contact, so the text leaves it out. Consider adding one, since some readers may still see wrong times.</p></details>
-    </div>
-  </div>
-  <div class="case" id="example-action">
-    <div class="source">
-      <h3>Your team wrote</h3>
-      <pre tabindex="0" aria-label="Release notes"><code><b>v4.13.0</b>
-- BREAKING(api): v1 keys (created before 2025-01-01) return 401 from 2027-03-01 (#1220)
-- feat(api): new keys can be limited to read-only
-- feat(settings): Settings &gt; Website shows a warning next to every v1 key and a button to replace it
-- docs: timetable widget needs the new key pasted once</code></pre>
-      <h3>Desk asked, your team answered</h3>
-      <dl><dt>What will visitors see on a studio&#39;s website if the old key is still in place on 1 March 2027?</dt><dd>The timetable on their website stays empty. Bookings inside the tool go on as usual.</dd><dt>Does the old key keep working after someone presses the replace button, or does the timetable stop until the new key is pasted in?</dt><dd>The old key keeps working until 1 March, so there is no gap.</dd></dl>
-    </div>
-    <div class="result">
-      <div class="result-head"><h3>Your customers read</h3><p class="views" hidden><button type="button" data-view="site" aria-pressed="true">On your site</button><button type="button" data-view="mail" aria-pressed="false">By email</button></p></div>
-      <article class="frame">
-        <p class="address"><span class="on-site">updates.acme.example</span><span class="on-mail"><b>Acme Bookings</b> to you</span></p>
-        <div class="reading"><p class="title">Replace your old website key before 1 March 2027</p><p class="excerpt">Website keys created before 1 January 2025 stop working on 1 March 2027. Here is how to check yours and replace it.</p><p>If your website still uses an old key on 1 March 2027, the timetable on your site will be empty. Bookings inside the tool will go on as usual.</p>
-<p>The key connects your website to our booking tool. Keys created before 1 January 2025 stop working on that date.</p>
-<h4>What you need to do before 1 March</h4>
-<ol><li>Go to <strong>Settings &gt; Website</strong>. We now show a warning next to every old key. <mark data-doubt="action-1">If you see no warning, you have nothing to replace.</mark></li><li>Press the button next to the warning to replace the key.</li><li><mark data-doubt="action-3">If your website uses our timetable widget, paste the new key into it.</mark> You only do this once, but we can&#39;t do it for you.</li></ol>
-<p>You can replace the key today and paste it in later. <mark data-doubt="action-0">Your old key keeps working until 1 March, so your timetable stays online in between.</mark></p>
-        <p class="on-mail read-on"><span>Read it on the site</span></p><p class="on-mail foot">You get this because you signed up for Acme Bookings. <u>Unsubscribe</u></p></div>
-      </article>
-    </div>
-    <div class="doubts">
-      <h3>Desk tells you what to check</h3>
-      <p>Only you see this. The marked sentences belong to it.</p>
-      <details name="doubts-action" data-doubt="action-0" open><summary>Your old key keeps working until 1 March, so your timetable stays online in between.</summary><p>This rests on the team&#39;s answer alone; the release notes do not mention it. Confirm that pressing the replace button never switches off the old key early.</p></details>
-      <details name="doubts-action" data-doubt="action-1"><summary>If you see no warning, you have nothing to replace.</summary><p>Inferred from the release note that every old key gets a warning. Confirm the warning is live for all studios and covers every old key.</p></details>
-      <details name="doubts-action" data-doubt="action-2"><summary>Paste the new key into the timetable widget.</summary><p>The material does not say where in the widget or website the key goes. Non-technical readers will probably need a link to the help page or a contact for support.</p></details>
-      <details name="doubts-action" data-doubt="action-3"><summary>If your website uses our timetable widget, paste the new key into it.</summary><p>The material does not say whether studios that connect their website in another way also have to enter the new key themselves. Add a line if they do.</p></details>
-    </div>
-  </div>
-<!-- /examples -->
-</section>
+    <div class="source"><h3>Your team wrote</h3><pre tabindex="0" aria-label="Release notes of Kassa 5.2"><code>## Kassa 5.2
 
-<section class="story" id="story">
-  <div class="intro">
-    <h2>How it gets there</h2>
-    <p>These are pictures of Desk at work on a story about itself: how it tests its own backups. The draft and the doubts are what the AI wrote.</p>
+- Invoices can be downloaded as PDF. The button is at the top right of an open invoice.
+- Search in the order list also finds the customer&#39;s phone number.
+- Fixed: the total on the receipt was cut off on narrow printers.
+- API: `GET /v2/invoices/{id}/pdf` returns the PDF. Rate limit 60 requests a minute, error `invoice_not_final` (409) for drafts.
+- API: `created_after` on `GET /v2/orders` accepts a time zone offset.
+- New setting `invoices.pdf_download` in Admin &gt; Billing. Off by default. Only the role Accountant and above see the button.
+- The desktop client needs macOS 14 or Windows 11 from this version on.
+- Bumped libpdf to 3.1, moved invoice rendering into its own service.</code></pre></div>
+    <div class="result" data-text="update customers">
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Download invoices as PDF in Kassa</p><p class="excerpt">The download is off by default and has to be turned on in Admin &gt; Billing. Only the role Accountant and above see the button.</p><p>You can now download an invoice from Kassa as a PDF. Open the invoice and you will find the button at the top right.</p>
+<p>The download is off by default, so the button only appears after someone turns on the setting in Admin &gt; Billing. Even then, only people with the role Accountant or above see it.</p>
+<p>From this version, Kassa 5.2, the desktop client needs macOS 14 or Windows 11.</p></div></article>
+      <div class="asks"><h3>Nothing to ask</h3><p>The release says all these readers need.</p></div>
+    </div>
+    <div class="result" data-text="update developers" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Get invoices as PDF through the API</p><p class="excerpt">The endpoint allows 60 requests a minute and returns `invoice_not_final` (409) for drafts.</p><p>With Kassa 5.2, you can fetch an invoice as a PDF through the API: <code>GET /v2/invoices/{id}/pdf</code> returns the file. The rate limit is 60 requests a minute. If the invoice is still a draft, the call fails with the error <code>invoice_not_final</code> (409).</p>
+<p>Also in this version, <code>created_after</code> on <code>GET /v2/orders</code> accepts a time zone offset.</p></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work when the setting `invoices.pdf_download` is off, which is the default?</b> The material ties the setting to the button and does not say whether it also controls the API endpoint.</p></div>
+    </div>
+    <div class="result" data-text="update admins" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Invoices can now be downloaded as PDF, off by default</p><p class="excerpt">The setting is in Admin &gt; Billing, and the button is limited to the role Accountant and above. The desktop client also has new system requirements.</p><p>Kassa 5.2 adds a PDF download for invoices, controlled by the new setting <code>invoices.pdf_download</code> in Admin &gt; Billing. The setting is off by default. Only people with the role Accountant and above see the download button, which is at the top right of an open invoice.</p>
+<p>From this version on, the desktop client needs macOS 14 or Windows 11.</p></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11 once Kassa is updated to 5.2?</b> The material names the new requirement but not whether older clients keep working, so administrators could update too early.</p></div>
+    </div>
+    <div class="result" data-text="notes customers" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Download invoices as PDF and find orders by phone number</p><p class="excerpt">The PDF button is off by default; the setting is in Admin &gt; Billing. The desktop client now needs macOS 14 or Windows 11.</p><p>Kassa 5.2 adds PDF downloads for invoices, finds orders by the customer&#39;s phone number, and raises the system requirements for the desktop client.</p>
+<h4>New</h4>
+<ul><li>You can download an invoice as a PDF with the button at the top right of the open invoice.</li><li>A new setting in Admin &gt; Billing controls PDF download. It is off by default, and only the role Accountant and above see the button.</li></ul>
+<h4>Changed</h4>
+<ul><li>You can search the order list by the customer&#39;s phone number too.</li><li>The desktop client needs macOS 14 or Windows 11 from this version on.</li></ul>
+<h4>Fixed</h4>
+<ul><li>Narrow printers no longer cut off the total on the receipt.</li></ul></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to the desktop client on a computer with a system older than macOS 14 or Windows 11?</b> The material names the new requirement but not whether the installed version keeps working there.</p></div>
+    </div>
+    <div class="result" data-text="notes developers" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Kassa 5.2: get invoices as PDF through the API</p><p class="excerpt">`GET /v2/invoices/{id}/pdf` is new, with a limit of 60 requests a minute. `created_after` on `GET /v2/orders` accepts a time zone offset.</p><p>Kassa 5.2 adds an API endpoint for invoice PDFs and accepts time zone offsets when you filter orders by creation time.</p>
+<h4>New</h4>
+<ul><li>Fetch an invoice as a PDF with <code>GET /v2/invoices/{id}/pdf</code>, at up to 60 requests a minute. Drafts return the error <code>invoice_not_final</code> (409).</li></ul>
+<h4>Changed</h4>
+<ul><li>You can pass a time zone offset in <code>created_after</code> on <code>GET /v2/orders</code>.</li></ul></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work while the setting `invoices.pdf_download` is off, and does it need the role Accountant or above?</b> The setting is off by default, and the material describes the role limit only for the button, not for the API.</p></div>
+    </div>
+    <div class="result" data-text="notes admins" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Kassa 5.2: invoices as PDF, new requirements for the desktop client</p><p class="excerpt">PDF download is off until you turn it on in Admin &gt; Billing. Check your desktops too: the client needs macOS 14 or Windows 11.</p><p>Kassa 5.2 lets users download invoices as PDF once you turn on the setting, and its desktop client needs macOS 14 or Windows 11.</p>
+<h4>New</h4>
+<ul><li>Turn on PDF downloads for invoices with the new setting <code>invoices.pdf_download</code> in Admin &gt; Billing. It is off by default.</li><li>Only users with the role Accountant and above see the download button, at the top right of an open invoice.</li><li>Fetch an invoice PDF through the API with <code>GET /v2/invoices/{id}/pdf</code>, up to 60 requests a minute. Drafts return the error <code>invoice_not_final</code> (409).</li></ul>
+<h4>Changed</h4>
+<ul><li>The desktop client needs macOS 14 or Windows 11 from this version on.</li><li>Users can also find orders by the customer&#39;s phone number when they search the order list.</li><li>API calls to <code>GET /v2/orders</code> can include a time zone offset in <code>created_after</code>.</li></ul>
+<h4>Fixed</h4>
+<ul><li>Narrow printers no longer cut off the total on the receipt.</li></ul></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11: do they keep working on the previous version, or stop?</b> The material names the new requirement but not what happens to machines that do not meet it.</p><p><b>Does `invoices.pdf_download` also control the API endpoint `GET /v2/invoices/{id}/pdf`, or only the button?</b> The material ties the role limit to the button and does not say whether the API returns PDFs while the setting is off.</p></div>
+    </div>
+    <div class="result" data-text="article customers" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Kassa invoices can now be downloaded as PDF</p><p class="excerpt">The PDF download is off by default and has its own setting. The desktop client now needs macOS 14 or Windows 11.</p><h4>Invoices as PDF</h4>
+<p>You can now download an invoice from Kassa as a PDF. Open the invoice and use the button at the top right.</p>
+<p>The download is off by default. The setting for it is in Admin &gt; Billing. Only people with the role Accountant or above see the button.</p>
+<h4>Desktop client, order search and receipts</h4>
+<p>From version 5.2 on, the Kassa desktop client needs macOS 14 or Windows 11.</p>
+<p>The search in the order list now also finds a customer&#39;s phone number.</p>
+<p>We also fixed a fault on receipts: on narrow printers, the total was cut off.</p></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to the desktop client on computers with a system older than macOS 14 or Windows 11: does the installed version keep working?</b> The material names the new requirement but not what it means for people on older systems.</p></div>
+    </div>
+    <div class="result" data-text="article developers" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Fetch invoice PDFs with `GET /v2/invoices/{id}/pdf`</p><p class="excerpt">Kassa 5.2 adds an API endpoint for invoice PDFs and accepts a time zone offset in the `created_after` parameter for orders.</p><h4>Invoice PDFs through the API</h4>
+<p><code>GET /v2/invoices/{id}/pdf</code> is new in Kassa 5.2 and returns the invoice as a PDF. The rate limit is 60 requests a minute. If the invoice is still a draft, the API answers with status 409 and the error <code>invoice_not_final</code>.</p>
+<p>Kassa itself also has a button for the PDF download now, at the top right of an open invoice. It comes with a new setting, <code>invoices.pdf_download</code>, in Admin &gt; Billing, which is off by default. Only users with the role Accountant or above see the button.</p>
+<h4>Order filter and desktop client</h4>
+<p>On <code>GET /v2/orders</code>, the <code>created_after</code> parameter accepts a time zone offset. From 5.2 on, the desktop client needs macOS 14 or Windows 11.</p></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work while `invoices.pdf_download` is off, and does the Accountant role limit apply to API calls?</b> The material ties the setting and the role to the button and does not say whether they also apply to the endpoint.</p></div>
+    </div>
+    <div class="result" data-text="article admins" hidden>
+      <article class="frame"><p class="address">news.kassa.example</p>
+        <div class="reading"><p class="title">Kassa invoices can be downloaded as PDF, off by default</p><p class="excerpt">A new setting in Admin &gt; Billing controls the PDF button. The desktop client now needs macOS 14 or Windows 11.</p><p>Kassa 5.2 adds a PDF download for invoices, controlled by the new setting <code>invoices.pdf_download</code> in Admin &gt; Billing. The setting is off by default. This version also raises the system requirements for the desktop client.</p>
+<h4>Who sees the PDF button</h4>
+<p>With <code>invoices.pdf_download</code> turned on, the download button is at the top right of an open invoice. Only people with the role Accountant and above see it.</p>
+<p>The API can return the same document: <code>GET /v2/invoices/{id}/pdf</code> delivers an invoice as PDF. The endpoint is limited to 60 requests a minute. If the invoice is still a draft, it answers with the error <code>invoice_not_final</code> (409).</p>
+<h4>Desktop client, order list, receipts and orders API</h4>
+<p>From this version on, the desktop client needs macOS 14 or Windows 11.</p>
+<p>Search in the order list now also finds a customer&#39;s phone number.</p>
+<p>We fixed a fault in receipt printing: on narrow printers, the total was cut off.</p>
+<p>In the API, <code>created_after</code> on <code>GET /v2/orders</code> accepts a time zone offset.</p></div></article>
+      <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11: can they stay on the previous version and keep working?</b> The material names the new requirement but not what it means for computers that do not meet it.</p><p><b>Do `invoices.pdf_download` and the Accountant role limit also apply to `GET /v2/invoices/{id}/pdf`?</b> The material ties the setting and the role to the button only, so administrators cannot tell whether the API is open while the setting is off.</p></div>
+    </div>
+<!-- /examples -->
   </div>
-  <ol class="steps">
-    <li>
-      <div><h3>A release comes in</h3><p>Desk reads your GitHub releases, a feed or a webhook, and suggests the stories worth telling. Your team can add its own ideas.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/board-phone.webp" width="780" height="1240"><img src="images/board.webp" width="2400" height="960" loading="lazy" alt="The board with four lanes: Ideas, Writing, Needs your yes and Live."></picture>
-    </li>
-    <li>
-      <div><h3>It asks what only your team knows</h3><p>How did you notice? What went wrong first? Short answers make the difference between a changelog and an article.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/questions-phone.webp" width="780" height="1240"><img src="images/questions.webp" width="2400" height="1400" loading="lazy" alt="A story idea with three questions to the team and a field for each answer."></picture>
-    </li>
-    <li class="doubt">
-      <div><h3>It writes, and lists its doubts</h3><p>Next to every draft stands what you should check before you publish. In this one, the AI had noticed something we had missed:</p>
-        <blockquote><p>With one backup a night, fourteen files cover about two weeks, which is shorter than the gap between checks. A fault that starts right after a check could affect every kept backup before the next one.</p></blockquote>
-        <p>It was right. Desk now checks every week, and we corrected the article before it went live.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/review-phone.webp" width="780" height="1240"><img src="images/review.webp" width="2400" height="1880" loading="lazy" alt="The review page: the draft on the left, the button to publish and the list of doubts on the right."></picture>
-    </li>
-    <li class="try">
-      <div><h3>You say yes to one exact text</h3><p>Every version has a fingerprint, made from its words. Your yes belongs to that fingerprint. Change a single letter, and the yes is gone.</p></div>
-      <form class="proof" id="proof">
-        <label for="text">Try it: change the text</label>
-        <textarea id="text" rows="3" spellcheck="false" maxlength="400">Desk now restores its own backup once a week. It fetches the newest file, unlocks it, opens the database and checks the tables.</textarea>
-        <div class="proof-foot">
-          <p class="print"><svg id="bars" width="94" height="36" viewBox="0 0 47 18" aria-hidden="true"></svg><span>Fingerprint <b id="code">c0ffee</b></span></p>
-          <p class="state" id="state" role="status">Approved</p>
-          <button id="yes" disabled>Say yes to this version</button>
-        </div>
-      </form>
-    </li>
-    <li>
-      <div><h3>It goes live, and Desk looks</h3><p>Desk publishes that version, opens the page like a reader would and tells you when something is wrong. You can take it back at any time.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/live-phone.webp" width="780" height="1240"><img src="images/live.webp" width="2400" height="1400" loading="lazy" alt="The published article on the public site, with the corrected title about a weekly trial restore."></picture>
-    </li>
-  </ol>
+  <p class="unseen" id="shown" role="status"></p>
 </section>
 
 <section class="choice" id="choice">
   <div class="intro">
     <h2>How much should Desk do alone?</h2>
-    <p>You set this for each source and can change it at any time. One button stops everything that runs by itself.</p>
+    <p>You set this for each source and can change it at any time. How much Desk does alone never changes how it writes.</p>
   </div>
   <ol class="levels">
-    <li><h3><label><input type="radio" name="level" value="ask" checked> Always ask me</label></h3><p>Desk writes. Nothing goes out until you say yes.</p><p class="tag">Works today</p></li>
-    <li><h3><label><input type="radio" name="level" value="tell"> Tell me, then publish</label></h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p><p class="tag">Works today</p></li>
-    <li><h3><label><input type="radio" name="level" value="auto"> Just publish</label></h3><p>Desk finds the story, writes it and publishes it within your rules. When something doesn't fit, it stops and asks.</p><p class="tag">Works today</p></li>
+    <li><h3><label><input type="radio" name="level" value="ask" checked> Always ask me</label></h3><p>Desk writes a finished draft. Nothing goes out until you publish it.</p></li>
+    <li><h3><label><input type="radio" name="level" value="tell"> Tell me, then publish</label></h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p></li>
+    <li><h3><label><input type="radio" name="level" value="auto"> Just publish</label></h3><p>Desk checks every statement against the source and publishes. When something doesn't fit, it stops and asks.</p></li>
   </ol>
   <div class="play" id="play" hidden>
     <div class="play-head">
@@ -219,10 +173,35 @@
   </div>
   <div class="beyond">
     <h3>Stories beyond your own releases</h3>
-    <div><p>Next, Desk will also follow news from outside and connect it with something only you have. It won't reword what others wrote.</p>
+    <div><p>Later, Desk will also follow news from outside and connect it with something only you have. It won't reword what others wrote.</p>
     <p class="example"><b>The new browser is out. Here is how our checkout did.</b> From the browser's release notes and your own test results.</p></div>
-    <p class="tag">Being built</p>
+    <p class="tag">Planned</p>
   </div>
+</section>
+
+<section class="story" id="story">
+  <div class="intro">
+    <h2>How it works</h2>
+    <p>From the address of your repository to the first draft takes two steps and about a minute.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <div><h3>Show it where you ship</h3><p>Give Desk a GitHub repository, a folder with your changelog or notes, a feed or a webhook. It looks, and shows you what it found.</p><p>Without releases it collects what was merged and writes one text every Monday.</p></div>
+      <picture><source media="(max-width: 700px)" srcset="images/found-phone.webp" width="780" height="1240"><img src="images/found.webp" width="2400" height="1360" loading="lazy" alt="The page after connecting a repository: the latest release, the format, the readers and the button to write the first draft."></picture>
+    </li>
+    <li>
+      <div><h3>Read a finished draft</h3><p>Every change your readers will notice becomes a text. Next to it stands what the AI could not know. Answer, ask for a change, or publish.</p><p>Changes nobody would notice are left out, and Desk says why.</p></div>
+      <picture><source media="(max-width: 700px)" srcset="images/review-phone.webp" width="780" height="1240"><img src="images/review.webp" width="2400" height="1880" loading="lazy" alt="A draft on the left. On the right a question for the team, the button to publish and a field to ask for a change."></picture>
+    </li>
+    <li>
+      <div><h3>Shape the next one</h3><p>Change the sentence, add your own instructions, and try them on the latest news before they count. The trial also says whether that text would have gone out by itself.</p></div>
+      <picture><source media="(max-width: 700px)" srcset="images/source-phone.webp" width="780" height="1240"><img src="images/source.webp" width="2400" height="2300" loading="lazy" alt="The settings of a source: the sentence, writing instructions, how much Desk does alone, and a trial below."></picture>
+    </li>
+    <li>
+      <div><h3>It goes live, and Desk looks</h3><p>Desk opens the page like a reader would and tells you when something is wrong. You can take it back at any time.</p><p>Your own website can fetch the texts too.</p></div>
+      <picture><source media="(max-width: 700px)" srcset="images/live-phone.webp" width="780" height="1240"><img src="images/live.webp" width="2400" height="1400" loading="lazy" alt="The published text on the public site."></picture>
+    </li>
+  </ol>
 </section>
 
 <section class="setup" id="setup">
@@ -233,7 +212,7 @@
   <div class="map" id="map">
     <div class="side in">
       <h3>Comes in</h3>
-      <ul><li><b>GitHub releases</b></li><li><b>RSS or Atom feed</b></li><li><b>Webhook</b> from any tool</li><li><b>Ideas</b> from your team</li></ul>
+      <ul><li><b>GitHub</b> releases or merged changes</li><li><b>Folder</b> with your changelog or notes</li><li><b>Feed or webhook</b> from any tool</li><li><b>Notes</b> from your team</li></ul>
     </div>
     <p class="arrow" aria-hidden="true"></p>
     <div class="server">
@@ -241,7 +220,7 @@
       <p class="part wide"><b>Caddy</b> gets the HTTPS certificates and passes visitors on</p>
       <div class="desk">
         <h4>Desk, one program</h4>
-        <p class="part"><b>Board</b> ideas, drafts and your yes</p>
+        <p class="part"><b>Updates</b> drafts, questions and your yes</p>
         <p class="part"><b>Job queue</b> retries and planned times</p>
         <p class="part"><b>Log</b> every step, and nobody can edit it</p>
         <p class="part"><b>Check page</b> says what is missing</p>
@@ -265,7 +244,8 @@
     <h2>What can't happen</h2>
     <dl>
       <dt>The AI can't publish.</dt><dd>It runs as a program of its own that can't open files, the database or the network. It hands over a draft. You decide what happens with it, or the rules you set.</dd>
-      <dt>A changed text can't slip through.</dt><dd>Desk compares the fingerprint again right before it publishes.</dd>
+      <dt>A changed text can't slip through.</dt><dd>Your yes belongs to one exact version. Change a letter, and it needs a new yes.</dd>
+      <dt>A doubt can't be skipped.</dt><dd>When a check finds a risk, such as security, prices or a statement the source doesn't make, the text waits for a person. No setting changes that.</dd>
       <dt>Nobody gets mail they didn't ask for.</dt><dd>Readers confirm from their own mailbox. Leaving deletes the address at once.</dd>
       <dt>History can't be rewritten.</dt><dd>The database refuses to change an old version, an approval or the log.</dd>
     </dl>
@@ -314,9 +294,9 @@
 <section class="status" id="status">
   <h2>Where it stands</h2>
   <div class="columns">
-    <div><h3>Works today</h3><p>Everything on this page that isn't marked as being built. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
-    <div><h3>Not proven yet</h3><p>Nobody outside has installed it. It hasn't sent mail through a real provider or written with a real API key. The drafts so far came through Claude Code and T3 Code.</p></div>
-    <div><h3>Good to know</h3><p>In our own test, half of the drafts held at least one statement the source didn't support. That is why the doubts are listed, and why a text that goes out by itself is shorter and has to pass a stricter check. We tested that check on 19 invented releases. Real ones come next.</p></div>
+    <div><h3>Works today</h3><p>Everything on this page except what is marked as planned. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
+    <div><h3>What we measured</h3><p>We gave Desk 20 real releases of open source projects. It would have published 5 alone, and a second reading found no unsupported statement in them. It left one out and held 14, because they were about security, breaking changes or lost data.</p></div>
+    <div><h3>Not proven yet</h3><p>The same AI wrote and checked those texts, once. Nobody outside has installed Desk, and it hasn't sent mail through a real provider or written with a real API key. So start with “Always ask me”.</p></div>
   </div>
   <p class="small">Desk is a working title. There is no release to download yet.</p>
 </section>
