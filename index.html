@@ -30,7 +30,7 @@
     <h1><span>You shipped it.</span> Do your customers know?</h1>
     <p class="lead">Desk turns your software releases into clear updates for your customers. You choose how much it does alone.</p>
     <p class="actions"><a class="button" href="#try">Try it with a release</a><a class="link" href="#choice">See what you can choose</a></p>
-    <p class="small">Today you approve every text. The other two settings are being built.</p>
+    <p class="small">It asks you about every text until you decide otherwise.</p>
   </div>
   <img class="hero-image" src="images/hero.webp" width="1536" height="1024" alt="An article proof on a desk with a few marks from a blue pencil and a green stamp in the corner.">
 </section>
@@ -196,12 +196,12 @@
 <section class="choice" id="choice">
   <div class="intro">
     <h2>How much should Desk do alone?</h2>
-    <p>You will set this for each source and can change it at any time. One button will stop everything that runs by itself.</p>
+    <p>You set this for each source and can change it at any time. One button stops everything that runs by itself.</p>
   </div>
   <ol class="levels">
-    <li class="now"><h3><label><input type="radio" name="level" value="ask" checked> Always ask me</label></h3><p>Desk writes. Nothing goes out until you say yes.</p><p class="tag">Works today</p></li>
-    <li><h3><label><input type="radio" name="level" value="tell"> Tell me, then publish</label></h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p><p class="tag">Being built</p></li>
-    <li><h3><label><input type="radio" name="level" value="auto"> Just publish</label></h3><p>Desk finds the story, writes it and publishes it within your rules. When something doesn't fit, it stops and asks.</p><p class="tag">Being built</p></li>
+    <li><h3><label><input type="radio" name="level" value="ask" checked> Always ask me</label></h3><p>Desk writes. Nothing goes out until you say yes.</p><p class="tag">Works today</p></li>
+    <li><h3><label><input type="radio" name="level" value="tell"> Tell me, then publish</label></h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p><p class="tag">Works today</p></li>
+    <li><h3><label><input type="radio" name="level" value="auto"> Just publish</label></h3><p>Desk finds the story, writes it and publishes it within your rules. When something doesn't fit, it stops and asks.</p><p class="tag">Works today</p></li>
   </ol>
   <div class="play" id="play" hidden>
     <div class="play-head">
@@ -264,7 +264,7 @@
   <div>
     <h2>What can't happen</h2>
     <dl>
-      <dt>The AI can't publish.</dt><dd>It runs as a program of its own that can't open files, the database or the network. All it can do is hand over a draft.</dd>
+      <dt>The AI can't publish.</dt><dd>It runs as a program of its own that can't open files, the database or the network. It hands over a draft. You decide what happens with it, or the rules you set.</dd>
       <dt>A changed text can't slip through.</dt><dd>Desk compares the fingerprint again right before it publishes.</dd>
       <dt>Nobody gets mail they didn't ask for.</dt><dd>Readers confirm from their own mailbox. Leaving deletes the address at once.</dd>
       <dt>History can't be rewritten.</dt><dd>The database refuses to change an old version, an approval or the log.</dd>
@@ -316,7 +316,7 @@
   <div class="columns">
     <div><h3>Works today</h3><p>Everything on this page that isn't marked as being built. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
     <div><h3>Not proven yet</h3><p>Nobody outside has installed it. It hasn't sent mail through a real provider or written with a real API key. The drafts so far came through Claude Code and T3 Code.</p></div>
-    <div><h3>Good to know</h3><p>In our own test, half of the drafts held at least one statement the source didn't support. That is why the doubts are listed, and why a text that goes out by itself will have to pass a stricter check first.</p></div>
+    <div><h3>Good to know</h3><p>In our own test, half of the drafts held at least one statement the source didn't support. That is why the doubts are listed, and why a text that goes out by itself is shorter and has to pass a stricter check. We tested that check on 19 invented releases. Real ones come next.</p></div>
   </div>
   <p class="small">Desk is a working title. There is no release to download yet.</p>
 </section>

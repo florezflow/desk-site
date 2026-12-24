@@ -44,7 +44,7 @@ section{padding-block:clamp(3.5rem,8vw,7rem)}
 .levels>li,.beyond{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) 7rem;gap:.5rem clamp(1.5rem,4vw,3.5rem);align-items:baseline;padding-block:1.75rem;border-top:1px solid var(--edge)}
 .levels p,.beyond p{color:var(--muted);font-size:1.125rem}
 .levels .tag,.beyond .tag{justify-self:end;font-size:1rem;font-weight:600;color:var(--ink);white-space:nowrap}
-.levels .now .tag{padding:.2rem .7rem;border-radius:5px;background:var(--live-soft);color:var(--live)}
+.levels .tag{padding:.2rem .7rem;border-radius:5px;background:var(--live-soft);color:var(--live)}
 .beyond{border-bottom:1px solid var(--edge)}.beyond>div{display:grid;gap:1rem}
 .beyond .example b{display:block;font:700 1.25rem/1.35 var(--serif);color:var(--ink)}
 

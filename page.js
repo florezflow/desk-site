@@ -118,7 +118,7 @@ function begin() {
     const level = levels.find(({checked}) => checked).value;
     const release = RELEASES[releases.find(button => button.getAttribute('aria-pressed') === 'true').dataset.release];
     now = {...start(level, release), title: release.title};
-    when.textContent = level === 'ask' ? 'Desk works like this today.' : 'This is how it will work. We are building it now; today Desk always asks you.';
+    when.textContent = level === 'ask' ? 'Every new source starts like this.' : 'Your customers can see that AI wrote it and that no person read it before.';
     draw(0);
 }
 levels.forEach(level => level.addEventListener('change', begin));
