@@ -21,6 +21,16 @@ function press(button, group) {
     group.forEach(other => other.setAttribute('aria-pressed', other === button));
 }
 
+// News from others: one of three at a time.
+const news = $$('[data-news]');
+const picks = $$('[data-shows]');
+function read(button) {
+    press(button, picks);
+    news.forEach((piece) => { piece.hidden = piece.dataset.news !== button.dataset.shows; });
+}
+picks.forEach(button => button.addEventListener('click', () => read(button)));
+read(picks[0]);
+
 // What happens to a release at each level. "routine" fits the rules; the other one asks customers to act before a date.
 const RELEASES = {
     fix: {title: 'Recurring classes an hour late in your calendar: fixed', routine: true},

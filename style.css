@@ -41,12 +41,8 @@ section{padding-block:clamp(3.5rem,8vw,7rem)}
 .problem p{max-width:44rem;font-size:1.1875rem;color:var(--muted)}
 .problem .ask{font:1.5rem/1.35 var(--serif);color:var(--ink);border-left:3px solid var(--pencil);padding-left:1.25rem;margin-top:.5rem}
 
-.levels>li,.beyond{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) auto;gap:.5rem clamp(1.5rem,4vw,3.5rem);align-items:baseline;padding-block:1.75rem;border-top:1px solid var(--edge)}
-.levels p,.beyond p{color:var(--muted);font-size:1.125rem}
-.levels .tag,.beyond .tag{justify-self:end;font-size:1rem;font-weight:600;color:var(--ink);white-space:nowrap}
-.levels .tag{padding:.2rem .7rem;border-radius:5px;background:var(--live-soft);color:var(--live)}
-.beyond{border-bottom:1px solid var(--edge)}.beyond>div{display:grid;gap:1rem}
-.beyond .example b{display:block;font:700 1.25rem/1.35 var(--serif);color:var(--ink)}
+.levels>li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) auto;gap:.5rem clamp(1.5rem,4vw,3.5rem);align-items:baseline;padding-block:1.75rem;border-top:1px solid var(--edge)}
+.levels p{color:var(--muted);font-size:1.125rem}
 
 .try-it{padding-top:0}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -55,7 +51,7 @@ section{padding-block:clamp(3.5rem,8vw,7rem)}
 .sentence select{font:inherit;line-height:1.2;letter-spacing:inherit;color:var(--pencil);background:var(--card);border:0;border-bottom:3px solid var(--pencil);border-radius:6px 6px 0 0;padding:.1em .35em;min-height:2.75rem;max-width:100%;cursor:pointer;field-sizing:content}
 .sentence select:hover{background:var(--pencil-soft)}
 .case{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.5rem clamp(1.5rem,4vw,3.5rem);align-items:start}
-.result{display:grid;gap:1.5rem;grid-column:2}.result[hidden],.play[hidden]{display:none}
+.result{display:grid;gap:1.5rem;grid-column:2}.result[hidden],.play[hidden],.case[hidden]{display:none}
 .case h3,.play h3{font:650 1.0625rem/1.3 var(--sans);letter-spacing:0}
 .source h3{margin-bottom:.75rem}
 .source pre{padding:1rem 1.15rem;font-size:.875rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -63,6 +59,11 @@ section{padding-block:clamp(3.5rem,8vw,7rem)}
 .views{display:flex;flex-wrap:wrap;gap:.5rem}
 .views button{min-height:2.75rem;padding:.55rem 1.1rem;font-size:1rem;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
 .views button:hover{background:var(--card)}.views button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.outside .views{margin-bottom:2rem}html:not(.js) .outside .case+.case{margin-top:3rem}.outside>.small{margin-top:2rem}
+.source.both{display:grid;gap:1.5rem}.source.both h3{margin-bottom:.4rem}
+.given summary{display:inline-block;cursor:pointer;list-style:none;min-height:2.75rem;padding:.6rem 1.2rem;border-radius:8px;background:var(--pencil);color:#fff;font-weight:600}
+.given summary::-webkit-details-marker{display:none}.given[open] summary{display:none}
+.given[open]>*+*{margin-top:1.5rem}.given[open]>summary+*{margin-top:0}.given .answer{padding:1rem 1.15rem;border-radius:8px;background:var(--pencil-soft);max-width:42rem}
 .frame{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px #16201c14,0 18px 40px -24px #16201c59;overflow:hidden}
 .address{background:#f8faf9;border-bottom:1px solid var(--line);padding:.7rem 1.25rem;color:var(--muted);font-size:.9375rem}
 .reading{padding:clamp(1.25rem,4vw,2.75rem);display:grid;gap:1rem;max-width:42rem;font:1.125rem/1.6 var(--serif);overflow-wrap:anywhere}
@@ -153,8 +154,7 @@ pre .note{color:#9caaa4}
 @media (min-width:1600px){.hero-image{mask-image:linear-gradient(to right,transparent 6%,#000 38%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 88%,transparent)}}
 @media (max-width:760px){
   .play{grid-template-columns:minmax(0,1fr)}.outcome{min-height:0}
-  .levels>li,.beyond{grid-template-columns:minmax(0,1fr)}.levels .tag,.beyond .tag{justify-self:start}
-  .promise,.install-grid,.cards,.columns{grid-template-columns:minmax(0,1fr)}
+  .levels>li{grid-template-columns:minmax(0,1fr)}  .promise,.install-grid,.cards,.columns{grid-template-columns:minmax(0,1fr)}
   .turned img{order:0}
 }
 @media (max-width:420px){.desk,.pair,.side ul{grid-template-columns:minmax(0,1fr)}.bar nav{gap:0 1.1rem}}

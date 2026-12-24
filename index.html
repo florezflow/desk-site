@@ -171,12 +171,42 @@
     </div>
     <p class="small" id="when"></p>
   </div>
-  <div class="beyond">
-    <h3>Stories beyond your own releases</h3>
-    <div><p>Later, Desk will also follow news from outside and connect it with something only you have. It won't reword what others wrote.</p>
-    <p class="example"><b>The new browser is out. Here is how our checkout did.</b> From the browser's release notes and your own test results.</p></div>
-    <p class="tag">Planned</p>
+</section>
+
+<section class="outside" id="outside">
+  <div class="intro">
+    <h2>When others have news, and you have the answer</h2>
+    <p>A browser changes, a tool you build on closes a hole, a rule gets a date. Your customers ask what it means for them. Desk follows those places and writes when you have something of your own to say about it. When one fact is missing, it asks. When there is nothing, it stays quiet.</p>
   </div>
+<!-- outside -->
+    <p class="views" role="group" aria-label="What others published"><button type="button" data-shows="0" aria-pressed="true">Node.js closes a security hole</button><button type="button" data-shows="1" aria-pressed="false">Claude Code changes a default</button><button type="button" data-shows="2" aria-pressed="false">Node.js 27 gets a test version</button></p>
+    <div class="case" data-news="0">
+      <div class="source both"><div><h3>They published</h3><p><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></p><p class="small">The Node.js Project, 17 December 2026</p></div>
+      <div><h3>What we had told Desk</h3><p>It needs Node 26 or newer; its Docker image brings Node 26 along.</p></div></div>
+      <div class="result"><article class="frame"><p class="address">Desk's draft</p>
+        <div class="reading"><p class="title">Node 26 security fix: which Node your Desk server runs on</p><p class="excerpt">Desk runs on the Node installed on your server or on the Node 26 in its Docker image. That is the version to compare with 26.15.1.</p><p>The Node.js project has fixed a critical vulnerability in <code>JSON.parse()</code> with <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js 26.15.1</a>. On earlier 26.x releases, an attacker who can send JSON to an application can crash it without logging in, and the project has reproduced an exploit that runs code on the server.</p>
+<p>Desk needs Node 26 or newer. Without Docker, it runs on the Node installed on your server, so that is the version to check. The Desk Docker image brings its own Node 26 along, so there the version inside the image counts. Desk installs no npm packages.</p>
+<p><code>node --version</code> shows which version you have. The Node.js project tells everyone on Node 26 to upgrade to 26.15.1 or later and then restart every Node process, including containers built from older base images.</p></div></article>
+      <div class="asks"><h3>Before it goes out, Desk asks</h3><p><b>Which Desk Docker image is the first to contain Node 26.15.1 or later, and how do administrators get it?</b> The material says the image brings Node 26 along, but not which 26.x release or whether an updated image is out.</p><p><b>Is Desk itself affected, i.e. does it pass JSON from requests to JSON.parse(), and can that happen before login?</b> The material does not say whether the vulnerability can be reached through Desk.</p></div></div>
+    </div>
+    <div class="case" data-news="1">
+      <div class="source both"><div><h3>They published</h3><p><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a></p><p class="small">Claude Code, 21 December 2026</p></div>
+      <div><h3>What we had told Desk</h3><p>On your own machine Desk can write with your own Claude subscription: it starts the Claude Code you are signed in to, hands it the task and takes the text back.</p></div></div>
+      <div class="result"><div class="asks"><h3>Desk asks your team</h3><p><b>When Desk writes through Claude Code, does it use Claude Code&#39;s default model or one set in Desk?</b></p></div>
+      <details class="given"><summary>Give our answer</summary>
+      <div class="answer"><h3>Our answer</h3><p>Desk chooses its own. It always asks for Claude Opus 5.6, unless you set another model with DESK_MODEL. A new default in Claude Code does not change what Desk uses.</p></div>
+      <article class="frame"><p class="address">Desk's draft</p>
+        <div class="reading"><p class="title">Claude Code&#39;s new default does not change the model Desk uses</p><p class="excerpt">Desk asks for Claude Opus 5.6 unless you set another model with DESK_MODEL, whatever Claude Code uses by default.</p><p>Claude Code now uses Claude Opus 5.6 as its default Opus model on most plans and providers, according to the <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">release notes for v2.1.354</a>. On Enterprise plans the model is off at first, and an admin can turn it on.</p>
+<p>Desk chooses its own model, so a new default in Claude Code does not change what Desk uses. When Desk writes through the Claude Code you are signed in to, it always asks for Claude Opus 5.6, unless you set another model with <code>DESK_MODEL</code>.</p></div></article>
+      <div class="asks"><h3>Before it goes out, Desk asks</h3><p><b>What does Desk do when Claude Opus 5.6 is turned off for the Claude Code account it uses, as it is at first on Enterprise plans?</b> The material says Desk always asks for Opus 5.6, but not whether it then fails, uses another model or needs DESK_MODEL.</p><p><b>Does Desk need Claude Code v2.1.354 or later to write with Claude Opus 5.6?</b> The release notes add Opus 5.6 in this version, and the material names no minimum Claude Code version for Desk.</p></div></details></div>
+    </div>
+    <div class="case" data-news="2">
+      <div class="source both"><div><h3>They published</h3><p><a href="https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0">Version 27.0.0-alpha.0.5.0 (Alpha)</a></p><p class="small">The Node.js Project, 23 December 2026</p></div>
+      <div><h3>What we had told Desk</h3><p>It needs Node 26 or newer; its Docker image brings Node 26 along.</p></div></div>
+      <div class="result"><div class="asks none"><h3>Left out</h3><p><b>Alpha version; nothing here mentions Node 27 or these changes.</b></p><p>Nobody has to read or delete anything. The list of what came in shows the reason.</p></div></div>
+    </div>
+<!-- /outside -->
+  <p class="small">Real news from December 2026. The product is Desk itself, and the texts are what the AI wrote, word for word.</p>
 </section>
 
 <section class="story" id="story">
@@ -212,7 +242,7 @@
   <div class="map" id="map">
     <div class="side in">
       <h3>Comes in</h3>
-      <ul><li><b>GitHub</b> releases or merged changes</li><li><b>Folder</b> with your changelog or notes</li><li><b>Feed or webhook</b> from any tool</li><li><b>Notes</b> from your team</li></ul>
+      <ul><li><b>GitHub</b> releases or merged changes</li><li><b>Folder</b> with your changelog or notes</li><li><b>Feed or webhook</b> from any tool</li><li><b>News from others</b> that touches your product</li><li><b>Notes</b> from your team</li></ul>
     </div>
     <p class="arrow" aria-hidden="true"></p>
     <div class="server">
@@ -294,9 +324,9 @@
 <section class="status" id="status">
   <h2>Where it stands</h2>
   <div class="columns">
-    <div><h3>Works today</h3><p>Everything on this page except what is marked as planned. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
+    <div><h3>Works today</h3><p>Everything on this page. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
     <div><h3>What we measured</h3><p>We gave Desk 20 real releases of open source projects. It would have published 5 alone, and a second reading found no unsupported statement in them. It left one out and held 14, because they were about security, breaking changes or lost data.</p></div>
-    <div><h3>Not proven yet</h3><p>The same AI wrote and checked those texts, once. Nobody outside has installed Desk, and it hasn't sent mail through a real provider or written with a real API key. So start with “Always ask me”.</p></div>
+    <div><h3>Not proven yet</h3><p>The same AI wrote and checked those texts, once. We don't know yet how often news from others gives an ordinary product something to say. Nobody outside has installed Desk, and it hasn't sent mail through a real provider or written with a real API key. So start with “Always ask me”.</p></div>
   </div>
   <p class="small">Desk is a working title. There is no release to download yet.</p>
 </section>
