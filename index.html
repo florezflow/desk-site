@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk: you shipped it. Do your customers know?</title>
 <meta name="description" content="Connect a GitHub repository or a folder, and Desk writes about every change your readers will notice. You choose how much it does alone. It runs on your own server.">
-<meta name="theme-color" content="#eceeed">
+<meta name="theme-color" content="#1f3df0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You shipped it. Do your customers know?">
 <meta property="og:description" content="Desk turns your software releases into clear updates for your customers. You choose how much it does alone.">
@@ -21,64 +21,42 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="#top">Desk</a>
-  <nav aria-label="Main"><a href="#try">Try it</a><a href="#choice">Your choice</a><a href="#story">How it works</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
+  <nav aria-label="Main"><a href="#choice">Your choice</a><a href="#story">How it works</a><a href="#setup">The setup</a><a href="#install">Install</a><a href="#status">Status</a></nav>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
+  <h1><span>You shipped it.</span> Do your customers know?</h1>
   <div class="hero-words">
-    <h1><span>You shipped it.</span> Do your customers know?</h1>
     <p class="lead">Connect a GitHub repository or a folder. Desk writes about every change your customers will notice, and you choose how much it does alone.</p>
-    <p class="actions"><a class="button" href="#try">Try it with a release</a><a class="link" href="#story">See how it works</a></p>
-    <p class="small">It asks you about every text until you decide otherwise.</p>
+    <p class="actions"><a class="button" href="#story">See how it works</a><a class="link" href="#status">What works today</a></p>
   </div>
-  <img class="hero-image" src="images/hero.webp" width="1536" height="1024" alt="An article proof on a desk with a few marks from a blue pencil and a green stamp in the corner.">
-</section>
-
-<section class="problem">
-  <h2>Writing about it is nobody's job</h2>
-  <p>Your team improves the product every week. Then someone has to explain what changed and why it matters. Often nobody has the time, so the release notes get pasted somewhere, or nothing happens at all.</p>
-  <p class="ask">Has a customer ever asked you for something you had already built?</p>
-</section>
-
-<section class="try-it" id="try">
-  <div class="intro">
-    <h2>One sentence decides what you get</h2>
-    <p>This is the setting in Desk. Change it, and read what the AI wrote for the same release. The product is invented. The nine texts are printed as the AI returned them.</p>
-  </div>
-  <p class="sentence">When a release is published, write <select id="format" aria-label="Format"><option value="update">a short update</option><option value="notes">release notes</option><option value="article">an article</option></select> for <select id="audience" aria-label="Written for"><option value="customers">customers</option><option value="developers">developers</option><option value="admins">administrators</option></select>.</p>
-  <div class="case" id="case">
+  <div class="demo" id="try">
+    <h2 class="unseen">Try it with a release</h2>
+    <p class="sentence">When a release is published, write <select id="format" aria-label="Format"><option value="update">a short update</option><option value="notes" selected>release notes</option><option value="article">an article</option></select> for <select id="audience" aria-label="Written for"><option value="customers" selected>customers</option><option value="developers">developers</option><option value="admins">administrators</option></select>.</p>
+    <div class="case" id="case">
 <!-- examples -->
-    <div class="source"><h3>Your team wrote</h3><pre tabindex="0" aria-label="Release notes of Kassa 5.2"><code>## Kassa 5.2
-
-- Invoices can be downloaded as PDF. The button is at the top right of an open invoice.
-- Search in the order list also finds the customer&#39;s phone number.
-- Fixed: the total on the receipt was cut off on narrow printers.
-- API: `GET /v2/invoices/{id}/pdf` returns the PDF. Rate limit 60 requests a minute, error `invoice_not_final` (409) for drafts.
-- API: `created_after` on `GET /v2/orders` accepts a time zone offset.
-- New setting `invoices.pdf_download` in Admin &gt; Billing. Off by default. Only the role Accountant and above see the button.
-- The desktop client needs macOS 14 or Windows 11 from this version on.
-- Bumped libpdf to 3.1, moved invoice rendering into its own service.</code></pre></div>
-    <div class="result" data-text="update customers">
+    <div class="source"><h3>Your team wrote</h3><p class="release">Kassa 5.2</p><ul class="lines"><li>Invoices can be downloaded as PDF. The button is at the top right of an open invoice.</li><li>Search in the order list also finds the customer&#39;s phone number.</li><li>Fixed: the total on the receipt was cut off on narrow printers.</li><li class="off">API: `GET /v2/invoices/{id}/pdf` returns the PDF. Rate limit 60 requests a minute, error `invoice_not_final` (409) for drafts.</li><li class="off">API: `created_after` on `GET /v2/orders` accepts a time zone offset.</li><li>New setting `invoices.pdf_download` in Admin &gt; Billing. Off by default. Only the role Accountant and above see the button.</li><li>The desktop client needs macOS 14 or Windows 11 from this version on.</li><li class="off">Bumped libpdf to 3.1, moved invoice rendering into its own service.</li></ul><p class="count" id="count">5 of 8 lines are in this text.</p></div>
+    <div class="result" data-text="update customers" data-uses="0 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Download invoices as PDF in Kassa</p><p class="excerpt">The download is off by default and has to be turned on in Admin &gt; Billing. Only the role Accountant and above see the button.</p><p>You can now download an invoice from Kassa as a PDF. Open the invoice and you will find the button at the top right.</p>
 <p>The download is off by default, so the button only appears after someone turns on the setting in Admin &gt; Billing. Even then, only people with the role Accountant or above see it.</p>
 <p>From this version, Kassa 5.2, the desktop client needs macOS 14 or Windows 11.</p></div></article>
       <div class="asks"><h3>Nothing to ask</h3><p>The release says all these readers need.</p></div>
     </div>
-    <div class="result" data-text="update developers" hidden>
+    <div class="result" data-text="update developers" data-uses="3 4" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Get invoices as PDF through the API</p><p class="excerpt">The endpoint allows 60 requests a minute and returns `invoice_not_final` (409) for drafts.</p><p>With Kassa 5.2, you can fetch an invoice as a PDF through the API: <code>GET /v2/invoices/{id}/pdf</code> returns the file. The rate limit is 60 requests a minute. If the invoice is still a draft, the call fails with the error <code>invoice_not_final</code> (409).</p>
 <p>Also in this version, <code>created_after</code> on <code>GET /v2/orders</code> accepts a time zone offset.</p></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work when the setting `invoices.pdf_download` is off, which is the default?</b> The material ties the setting to the button and does not say whether it also controls the API endpoint.</p></div>
     </div>
-    <div class="result" data-text="update admins" hidden>
+    <div class="result" data-text="update admins" data-uses="0 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Invoices can now be downloaded as PDF, off by default</p><p class="excerpt">The setting is in Admin &gt; Billing, and the button is limited to the role Accountant and above. The desktop client also has new system requirements.</p><p>Kassa 5.2 adds a PDF download for invoices, controlled by the new setting <code>invoices.pdf_download</code> in Admin &gt; Billing. The setting is off by default. Only people with the role Accountant and above see the download button, which is at the top right of an open invoice.</p>
 <p>From this version on, the desktop client needs macOS 14 or Windows 11.</p></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11 once Kassa is updated to 5.2?</b> The material names the new requirement but not whether older clients keep working, so administrators could update too early.</p></div>
     </div>
-    <div class="result" data-text="notes customers" hidden>
+    <div class="result" data-text="notes customers" data-uses="0 1 2 5 6">
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Download invoices as PDF and find orders by phone number</p><p class="excerpt">The PDF button is off by default; the setting is in Admin &gt; Billing. The desktop client now needs macOS 14 or Windows 11.</p><p>Kassa 5.2 adds PDF downloads for invoices, finds orders by the customer&#39;s phone number, and raises the system requirements for the desktop client.</p>
 <h4>New</h4>
@@ -89,7 +67,7 @@
 <ul><li>Narrow printers no longer cut off the total on the receipt.</li></ul></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to the desktop client on a computer with a system older than macOS 14 or Windows 11?</b> The material names the new requirement but not whether the installed version keeps working there.</p></div>
     </div>
-    <div class="result" data-text="notes developers" hidden>
+    <div class="result" data-text="notes developers" data-uses="3 4" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Kassa 5.2: get invoices as PDF through the API</p><p class="excerpt">`GET /v2/invoices/{id}/pdf` is new, with a limit of 60 requests a minute. `created_after` on `GET /v2/orders` accepts a time zone offset.</p><p>Kassa 5.2 adds an API endpoint for invoice PDFs and accepts time zone offsets when you filter orders by creation time.</p>
 <h4>New</h4>
@@ -98,7 +76,7 @@
 <ul><li>You can pass a time zone offset in <code>created_after</code> on <code>GET /v2/orders</code>.</li></ul></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work while the setting `invoices.pdf_download` is off, and does it need the role Accountant or above?</b> The setting is off by default, and the material describes the role limit only for the button, not for the API.</p></div>
     </div>
-    <div class="result" data-text="notes admins" hidden>
+    <div class="result" data-text="notes admins" data-uses="0 1 2 3 4 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Kassa 5.2: invoices as PDF, new requirements for the desktop client</p><p class="excerpt">PDF download is off until you turn it on in Admin &gt; Billing. Check your desktops too: the client needs macOS 14 or Windows 11.</p><p>Kassa 5.2 lets users download invoices as PDF once you turn on the setting, and its desktop client needs macOS 14 or Windows 11.</p>
 <h4>New</h4>
@@ -109,7 +87,7 @@
 <ul><li>Narrow printers no longer cut off the total on the receipt.</li></ul></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11: do they keep working on the previous version, or stop?</b> The material names the new requirement but not what happens to machines that do not meet it.</p><p><b>Does `invoices.pdf_download` also control the API endpoint `GET /v2/invoices/{id}/pdf`, or only the button?</b> The material ties the role limit to the button and does not say whether the API returns PDFs while the setting is off.</p></div>
     </div>
-    <div class="result" data-text="article customers" hidden>
+    <div class="result" data-text="article customers" data-uses="0 1 2 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Kassa invoices can now be downloaded as PDF</p><p class="excerpt">The PDF download is off by default and has its own setting. The desktop client now needs macOS 14 or Windows 11.</p><h4>Invoices as PDF</h4>
 <p>You can now download an invoice from Kassa as a PDF. Open the invoice and use the button at the top right.</p>
@@ -120,7 +98,7 @@
 <p>We also fixed a fault on receipts: on narrow printers, the total was cut off.</p></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to the desktop client on computers with a system older than macOS 14 or Windows 11: does the installed version keep working?</b> The material names the new requirement but not what it means for people on older systems.</p></div>
     </div>
-    <div class="result" data-text="article developers" hidden>
+    <div class="result" data-text="article developers" data-uses="0 3 4 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Fetch invoice PDFs with `GET /v2/invoices/{id}/pdf`</p><p class="excerpt">Kassa 5.2 adds an API endpoint for invoice PDFs and accepts a time zone offset in the `created_after` parameter for orders.</p><h4>Invoice PDFs through the API</h4>
 <p><code>GET /v2/invoices/{id}/pdf</code> is new in Kassa 5.2 and returns the invoice as a PDF. The rate limit is 60 requests a minute. If the invoice is still a draft, the API answers with status 409 and the error <code>invoice_not_final</code>.</p>
@@ -129,7 +107,7 @@
 <p>On <code>GET /v2/orders</code>, the <code>created_after</code> parameter accepts a time zone offset. From 5.2 on, the desktop client needs macOS 14 or Windows 11.</p></div></article>
       <div class="asks"><h3>Desk asks your team</h3><p><b>Does `GET /v2/invoices/{id}/pdf` work while `invoices.pdf_download` is off, and does the Accountant role limit apply to API calls?</b> The material ties the setting and the role to the button and does not say whether they also apply to the endpoint.</p></div>
     </div>
-    <div class="result" data-text="article admins" hidden>
+    <div class="result" data-text="article admins" data-uses="0 1 2 3 4 5 6" hidden>
       <article class="frame"><p class="address">news.kassa.example</p>
         <div class="reading"><p class="title">Kassa invoices can be downloaded as PDF, off by default</p><p class="excerpt">A new setting in Admin &gt; Billing controls the PDF button. The desktop client now needs macOS 14 or Windows 11.</p><p>Kassa 5.2 adds a PDF download for invoices, controlled by the new setting <code>invoices.pdf_download</code> in Admin &gt; Billing. The setting is off by default. This version also raises the system requirements for the desktop client.</p>
 <h4>Who sees the PDF button</h4>
@@ -143,19 +121,26 @@
       <div class="asks"><h3>Desk asks your team</h3><p><b>What happens to desktop clients on systems older than macOS 14 or Windows 11: can they stay on the previous version and keep working?</b> The material names the new requirement but not what it means for computers that do not meet it.</p><p><b>Do `invoices.pdf_download` and the Accountant role limit also apply to `GET /v2/invoices/{id}/pdf`?</b> The material ties the setting and the role to the button only, so administrators cannot tell whether the API is open while the setting is off.</p></div>
     </div>
 <!-- /examples -->
+    </div>
+    <p class="unseen" id="shown" role="status"></p>
   </div>
-  <p class="unseen" id="shown" role="status"></p>
+</section>
+<p class="about small">Change the sentence: it is the real setting in Desk. The product is invented. The nine texts are printed as the AI returned them.</p>
+
+<section class="problem">
+  <h2>Has a customer ever asked you for something you had already built?</h2>
+  <p>Your team improves the product every week. Then someone has to explain what changed and why it matters. That is nobody's job, so the release notes get pasted somewhere, or nothing happens at all.</p>
 </section>
 
 <section class="choice" id="choice">
   <div class="intro">
     <h2>How much should Desk do alone?</h2>
-    <p>You set this for each source and can change it at any time. How much Desk does alone never changes how it writes.</p>
+    <p>It asks you about every text until you decide otherwise. You set this for each source, and it never changes how Desk writes.</p>
   </div>
   <ol class="levels">
-    <li><h3><label><input type="radio" name="level" value="ask" checked> Always ask me</label></h3><p>Desk writes a finished draft. Nothing goes out until you publish it.</p></li>
-    <li><h3><label><input type="radio" name="level" value="tell"> Tell me, then publish</label></h3><p>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</p></li>
-    <li><h3><label><input type="radio" name="level" value="auto"> Just publish</label></h3><p>Desk checks every statement against the source and publishes. When something doesn't fit, it stops and asks.</p></li>
+    <li><label><input type="radio" name="level" value="ask" checked> <b>Always ask me</b> <span>Desk writes a finished draft. Nothing goes out until you publish it.</span></label></li>
+    <li><label><input type="radio" name="level" value="tell"> <b>Tell me, then publish</b> <span>Routine updates go out at a set time, unless you stop them. Anything unusual waits for you.</span></label></li>
+    <li><label><input type="radio" name="level" value="auto"> <b>Just publish</b> <span>Desk checks every statement against the source and publishes. When something doesn't fit, it stops and asks.</span></label></li>
   </ol>
   <div class="play" id="play" hidden>
     <div class="play-head">
@@ -181,7 +166,7 @@
 <!-- outside -->
     <p class="views" role="group" aria-label="What others published"><button type="button" data-shows="0" aria-pressed="true">Node.js closes a security hole</button><button type="button" data-shows="1" aria-pressed="false">Claude Code changes a default</button><button type="button" data-shows="2" aria-pressed="false">Node.js 27 gets a test version</button></p>
     <div class="case" data-news="0">
-      <div class="source both"><div><h3>They published</h3><p><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></p><p class="small">The Node.js Project, 17 December 2026</p></div>
+      <div class="both"><div><h3>They published</h3><p><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></p><p class="small">The Node.js Project, 17 December 2026</p></div>
       <div><h3>What we had told Desk</h3><p>It needs Node 26 or newer; its Docker image brings Node 26 along.</p></div></div>
       <div class="result"><article class="frame"><p class="address">Desk's draft</p>
         <div class="reading"><p class="title">Node 26 security fix: which Node your Desk server runs on</p><p class="excerpt">Desk runs on the Node installed on your server or on the Node 26 in its Docker image. That is the version to compare with 26.15.1.</p><p>The Node.js project has fixed a critical vulnerability in <code>JSON.parse()</code> with <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js 26.15.1</a>. On earlier 26.x releases, an attacker who can send JSON to an application can crash it without logging in, and the project has reproduced an exploit that runs code on the server.</p>
@@ -190,7 +175,7 @@
       <div class="asks"><h3>Before it goes out, Desk asks</h3><p><b>Which Desk Docker image is the first to contain Node 26.15.1 or later, and how do administrators get it?</b> The material says the image brings Node 26 along, but not which 26.x release or whether an updated image is out.</p><p><b>Is Desk itself affected, i.e. does it pass JSON from requests to JSON.parse(), and can that happen before login?</b> The material does not say whether the vulnerability can be reached through Desk.</p></div></div>
     </div>
     <div class="case" data-news="1">
-      <div class="source both"><div><h3>They published</h3><p><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a></p><p class="small">Claude Code, 21 December 2026</p></div>
+      <div class="both"><div><h3>They published</h3><p><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a></p><p class="small">Claude Code, 21 December 2026</p></div>
       <div><h3>What we had told Desk</h3><p>On your own machine Desk can write with your own Claude subscription: it starts the Claude Code you are signed in to, hands it the task and takes the text back.</p></div></div>
       <div class="result"><div class="asks"><h3>Desk asks your team</h3><p><b>When Desk writes through Claude Code, does it use Claude Code&#39;s default model or one set in Desk?</b></p></div>
       <details class="given"><summary>Give our answer</summary>
@@ -201,7 +186,7 @@
       <div class="asks"><h3>Before it goes out, Desk asks</h3><p><b>What does Desk do when Claude Opus 5.6 is turned off for the Claude Code account it uses, as it is at first on Enterprise plans?</b> The material says Desk always asks for Opus 5.6, but not whether it then fails, uses another model or needs DESK_MODEL.</p><p><b>Does Desk need Claude Code v2.1.354 or later to write with Claude Opus 5.6?</b> The release notes add Opus 5.6 in this version, and the material names no minimum Claude Code version for Desk.</p></div></details></div>
     </div>
     <div class="case" data-news="2">
-      <div class="source both"><div><h3>They published</h3><p><a href="https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0">Version 27.0.0-alpha.0.5.0 (Alpha)</a></p><p class="small">The Node.js Project, 23 December 2026</p></div>
+      <div class="both"><div><h3>They published</h3><p><a href="https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0">Version 27.0.0-alpha.0.5.0 (Alpha)</a></p><p class="small">The Node.js Project, 23 December 2026</p></div>
       <div><h3>What we had told Desk</h3><p>It needs Node 26 or newer; its Docker image brings Node 26 along.</p></div></div>
       <div class="result"><div class="asks none"><h3>Left out</h3><p><b>Alpha version; nothing here mentions Node 27 or these changes.</b></p><p>Nobody has to read or delete anything. The list of what came in shows the reason.</p></div></div>
     </div>
@@ -217,7 +202,7 @@
   <ol class="steps">
     <li>
       <div><h3>Show it where you ship</h3><p>Give Desk a GitHub repository, a folder with your changelog or notes, a feed or a webhook. It looks, and shows you what it found.</p><p>Without releases it collects what was merged and writes one text every Monday.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/found-phone.webp" width="780" height="1240"><img src="images/found.webp" width="2400" height="1360" loading="lazy" alt="The page after connecting a repository: the latest release, the format, the readers and the button to write the first draft."></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/found-phone.webp" width="780" height="1240"><img src="images/found.webp" width="2400" height="1600" loading="lazy" alt="The page after connecting a repository: the latest release, the format, the readers and the button to write the first draft."></picture>
     </li>
     <li>
       <div><h3>Read a finished draft</h3><p>Every change your readers will notice becomes a text. Next to it stands what the AI could not know. Answer, ask for a change, or publish.</p><p>Changes nobody would notice are left out, and Desk says why.</p></div>
@@ -225,11 +210,11 @@
     </li>
     <li>
       <div><h3>Shape the next one</h3><p>Change the sentence, add your own instructions, and try them on the latest news before they count. The trial also says whether that text would have gone out by itself.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/source-phone.webp" width="780" height="1240"><img src="images/source.webp" width="2400" height="2300" loading="lazy" alt="The settings of a source: the sentence, writing instructions, how much Desk does alone, and a trial below."></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/source-phone.webp" width="780" height="1240"><img src="images/source.webp" width="2400" height="2300" loading="lazy" alt="The settings of a source: the sentence, writing instructions, how much Desk does alone, and the button to try it."></picture>
     </li>
     <li>
       <div><h3>It goes live, and Desk looks</h3><p>Desk opens the page like a reader would and tells you when something is wrong. You can take it back at any time.</p><p>Your own website can fetch the texts too.</p></div>
-      <picture><source media="(max-width: 700px)" srcset="images/live-phone.webp" width="780" height="1240"><img src="images/live.webp" width="2400" height="1400" loading="lazy" alt="The published text on the public site."></picture>
+      <picture><source media="(max-width: 700px)" srcset="images/live-phone.webp" width="780" height="1240"><img src="images/live.webp" width="2400" height="1600" loading="lazy" alt="The published text on the public site."></picture>
     </li>
   </ol>
 </section>
@@ -268,26 +253,28 @@
   </div>
 </section>
 
-<section class="promise">
-  <img src="images/room.webp" width="1200" height="900" loading="lazy" alt="A typewriter inside a closed glass box. One sheet of paper comes out through a narrow slot.">
-  <div>
-    <h2>What can't happen</h2>
-    <dl>
-      <dt>The AI can't publish.</dt><dd>It runs as a program of its own that can't open files, the database or the network. It hands over a draft. You decide what happens with it, or the rules you set.</dd>
-      <dt>A changed text can't slip through.</dt><dd>Your yes belongs to one exact version. Change a letter, and it needs a new yes.</dd>
-      <dt>A doubt can't be skipped.</dt><dd>When a check finds a risk, such as security, prices or a statement the source doesn't make, the text waits for a person. No setting changes that.</dd>
-      <dt>Nobody gets mail they didn't ask for.</dt><dd>Readers confirm from their own mailbox. Leaving deletes the address at once.</dd>
-      <dt>History can't be rewritten.</dt><dd>The database refuses to change an old version, an approval or the log.</dd>
-    </dl>
-  </div>
-</section>
-
-<section class="promise turned">
-  <img src="images/vault.webp" width="1200" height="900" loading="lazy" alt="A row of small locked document cases. One lies open in front, with a green tag that says it was checked.">
-  <div>
-    <h2>A backup counts once it has been opened</h2>
-    <p>Desk saves its database every night, locks the copy with your password and sends it to your storage. Once a week it fetches the newest one, unlocks it and checks it.</p>
-    <p>Updates work the same way. Desk saves first, and when a new version doesn't answer, the old one comes back by itself, with the data from before.</p>
+<section class="promise" id="promise">
+  <h2>What can't happen</h2>
+  <div class="tiles">
+    <div class="tile dark wide">
+      <div class="figure lock" aria-hidden="true"><b>AI writer</b><ul><li>Files</li><li>Database</li><li>Network</li><li class="open">One draft</li></ul></div>
+      <h3>The AI can't publish</h3><p>It runs as a program of its own that can't open files, the database or the network. It hands over a draft. You decide what happens with it, or the rules you set.</p>
+    </div>
+    <div class="tile">
+      <div class="figure versions" aria-hidden="true"><p class="yes">The PDF button is <i>off</i> by default. <b>Your yes</b></p><p>The PDF button is <i>on</i> by default. <b>Needs a new yes</b></p></div>
+      <h3>A changed text can't slip through</h3><p>Your yes belongs to one exact version. Change a letter, and it needs a new yes.</p>
+    </div>
+    <div class="plain"><h3>A doubt can't be skipped</h3><p>When a check finds a risk, such as security, prices or a statement the source doesn't make, the text waits for a person. No setting changes that.</p></div>
+    <div class="plain"><h3>Nobody gets mail they didn't ask for</h3><p>Readers confirm from their own mailbox. Leaving deletes the address at once.</p></div>
+    <div class="plain"><h3>History can't be rewritten</h3><p>The database refuses to change an old version, an approval or the log.</p></div>
+    <div class="tile">
+      <div class="figure back" aria-hidden="true"><p>New version <b>No answer</b></p><p class="yes">Old version <b>Back, with its data</b></p></div>
+      <h3>A bad update goes back by itself</h3><p>Desk saves first. When a new version doesn't answer, the old one comes back, with the data from before.</p>
+    </div>
+    <div class="tile live wide">
+      <div class="figure nights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>Opened and checked</b></div>
+      <h3>A backup counts once it has been opened</h3><p>Desk saves its database every night, locks the copy with your password and sends it to your storage. Once a week it fetches the newest one, unlocks it and checks it.</p>
+    </div>
   </div>
 </section>
 
@@ -298,11 +285,11 @@
   </div>
   <div class="install-grid">
     <ol>
-      <li><b>Point both names to the server.</b> One A record each.</li>
-      <li><b>Copy the starter folder</b> to the server.</li>
-      <li><b>Run <code>./desk start</code>.</b> Fill in the two names, then run it again.</li>
-      <li><b>Open the link it prints</b> and create your account.</li>
-      <li><b>Open the check page.</b> It says in plain words what is missing.</li>
+      <li><span><b>Point both names to the server.</b> One A record each.</span></li>
+      <li><span><b>Copy the starter folder</b> to the server.</span></li>
+      <li><span><b>Run <code>./desk start</code>.</b> Fill in the two names, then run it again.</span></li>
+      <li><span><b>Open the link it prints</b> and create your account.</span></li>
+      <li><span><b>Open the check page.</b> It says in plain words what is missing.</span></li>
     </ol>
     <pre tabindex="0" aria-label="The commands"><code><span class="note"># writes the settings file</span>
 ./desk start
@@ -323,13 +310,18 @@
 
 <section class="status" id="status">
   <h2>Where it stands</h2>
+  <div class="measured">
+    <div><h3>What we measured</h3><p>We gave Desk 20 real releases of open source projects. A second reading found no unsupported statement in the 5 it would have published alone. The 14 it held were about security, breaking changes or lost data.</p></div>
+    <div class="twenty"><ul aria-hidden="true"><li class="live"></li><li class="live"></li><li class="live"></li><li class="live"></li><li class="live"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li class="hold"></li><li></li></ul>
+      <dl><div class="live"><dt>Would have gone live</dt><dd>5</dd></div><div class="hold"><dt>Held for a person</dt><dd>14</dd></div><div><dt>Left out</dt><dd>1</dd></div></dl></div>
+  </div>
   <div class="columns">
     <div><h3>Works today</h3><p>Everything on this page. An automatic test installs Desk with Docker, updates it, breaks an update on purpose and brings a lost server back.</p></div>
-    <div><h3>What we measured</h3><p>We gave Desk 20 real releases of open source projects. It would have published 5 alone, and a second reading found no unsupported statement in them. It left one out and held 14, because they were about security, breaking changes or lost data.</p></div>
     <div><h3>Not proven yet</h3><p>The same AI wrote and checked those texts, once. We don't know yet how often news from others gives an ordinary product something to say. Nobody outside has installed Desk, and it hasn't sent mail through a real provider or written with a real API key. So start with “Always ask me”.</p></div>
   </div>
   <p class="small">Desk is a working title. There is no release to download yet.</p>
 </section>
 </main>
+<footer><a class="brand" href="#top">Desk</a><nav aria-label="Page"><a href="#try">Try it</a><a href="#choice">Your choice</a><a href="#outside">News from others</a><a href="#story">How it works</a><a href="#setup">The setup</a><a href="#promise">What can't happen</a><a href="#install">Install</a><a href="#status">Status</a></nav></footer>
 </body>
 </html>

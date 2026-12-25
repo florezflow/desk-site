@@ -4,15 +4,21 @@ document.documentElement.classList.add('js'); // without this script the page sh
 // The sentence: two choices, nine texts that are all in the page already.
 const [format, audience, shown] = ['format', 'audience', 'shown'].map(id => document.getElementById(id));
 const texts = $$('[data-text]');
+const lines = $$('.lines li');
+const count = document.getElementById('count');
 function choose(event) {
     const wanted = `${format.value} ${audience.value}`;
     texts.forEach((text) => { text.hidden = text.dataset.text !== wanted; });
+    // The lines of the release this text is made of light up.
+    const used = texts.find(text => !text.hidden).dataset.uses.split(' ');
+    lines.forEach((line, n) => line.classList.toggle('off', !used.includes(String(n))));
+    count.textContent = `${used.length} of ${lines.length} lines are in this text.`;
     if (event) {
-        shown.textContent = `Now showing ${format.selectedOptions[0].textContent} for ${audience.selectedOptions[0].textContent}.`;
+        shown.textContent = `Now showing ${format.selectedOptions[0].textContent} for ${audience.selectedOptions[0].textContent}. ${count.textContent}`;
     }
 }
 [format, audience].forEach((select) => {
-    select.selectedIndex = 0; // browsers keep the choice from before a reload
+    select.value = select.querySelector('[selected]').value; // browsers keep the choice from before a reload
     select.addEventListener('change', choose);
 });
 choose();
@@ -30,6 +36,23 @@ function read(button) {
 }
 picks.forEach(button => button.addEventListener('click', () => read(button)));
 read(picks[0]);
+
+// How it works: one step and its picture at a time.
+const steps = $$('.steps>li');
+const heads = steps.map((step) => {
+    const heading = step.querySelector('h3');
+    const button = Object.assign(document.createElement('button'), {type: 'button', textContent: heading.textContent});
+    heading.replaceChildren(button);
+    button.addEventListener('click', () => open(step));
+    return button;
+});
+function open(step) {
+    steps.forEach((other, n) => {
+        other.classList.toggle('open', other === step);
+        heads[n].setAttribute('aria-expanded', other === step);
+    });
+}
+open(steps[0]);
 
 // What happens to a release at each level. "routine" fits the rules; the other one asks customers to act before a date.
 const RELEASES = {
